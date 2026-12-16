@@ -435,3 +435,122 @@ git push
 5. Memastikan perubahan berhasil dikirim ke GitHub.
 
 Dengan demikian, tahap E dapat dilanjutkan ke tahap F, yaitu membuat tampilan halaman daftar dan detail Serah Terima Kendaraan.
+
+
+## F. Membuat View Serah Terima
+
+### 1. Tujuan Pengerjaan
+
+Tahap ini bertujuan untuk membuat halaman tampilan Serah Terima Kendaraan agar admin dapat melihat daftar transaksi yang memenuhi persyaratan, memeriksa detail penyewa dan kendaraan, serta melakukan konfirmasi serah terima melalui aplikasi.
+
+### 2. Deskripsi Pengerjaan
+
+Pada tahap ini dibuat dua file View, yaitu `serah_terima.php` dan `serah_terima_detail.php`. Kedua file tersebut diletakkan di dalam folder:
+
+`application/views/admin/`
+
+View berfungsi menampilkan data yang dikirimkan oleh Controller. Oleh karena itu, View hanya bertugas mengatur tampilan halaman dan tidak digunakan untuk menjalankan perintah SQL secara langsung.
+
+### 3. Langkah-Langkah Pengerjaan
+
+**A. Membuat Halaman Daftar Serah Terima**
+
+1. Membuat file `serah_terima.php` di dalam folder `application/views/admin/`.
+2. Menampilkan daftar transaksi yang memenuhi persyaratan untuk dilakukan serah terima.
+3. Menampilkan informasi transaksi yang diperlukan, seperti:
+   - Kode transaksi.
+   - Nama penyewa.
+   - Jadwal pengambilan kendaraan.
+   - Jumlah kendaraan dalam transaksi.
+   - Ketersediaan dokumen KTP.
+   - Ketersediaan dokumen SIM A.
+4. Menambahkan tautan atau tombol untuk membuka halaman detail transaksi.
+
+**B. Membuat Halaman Detail Serah Terima**
+
+1. Membuat file `serah_terima_detail.php` di dalam folder `application/views/admin/`.
+2. Menampilkan informasi lengkap mengenai transaksi dan penyewa.
+3. Menampilkan informasi periode sewa dan pembayaran DP.
+4. Menampilkan seluruh kendaraan yang terdapat dalam satu transaksi.
+5. Menampilkan dokumen KTP dan SIM A milik penyewa.
+6. Menyediakan formulir upload dokumen apabila KTP atau SIM A belum tersedia.
+7. Menyediakan tombol konfirmasi serah terima kendaraan setelah seluruh persyaratan terpenuhi.
+
+**C. Menambahkan Fitur Upload Dokumen**
+
+Pada halaman detail, admin dapat mengunggah dokumen KTP dan SIM A apabila dokumen belum tersedia.
+
+Ketentuan file yang diperbolehkan adalah:
+
+- Format file JPEG.
+- Format file PNG.
+- Format file WEBP.
+- Ukuran maksimal file 5 MB.
+
+Apabila dokumen sudah tersedia, admin dapat melihat dokumen tersebut. Penggantian dokumen dapat dilakukan jika diperlukan.
+
+**D. Menambahkan Tombol Konfirmasi Serah Terima**
+
+Tombol konfirmasi digunakan oleh admin untuk menyatakan bahwa kendaraan telah diserahkan kepada penyewa.
+
+Sebelum proses dilakukan, sistem harus memastikan bahwa seluruh persyaratan serah terima telah terpenuhi. Setelah dikonfirmasi, proses diteruskan melalui Controller untuk diproses oleh Model.
+
+### 4. File yang Dibuat
+
+Pada tahap ini dibuat dua file View, yaitu:
+
+1. `application/views/admin/serah_terima.php` — halaman untuk menampilkan daftar transaksi yang siap diserahterimakan.
+2. `application/views/admin/serah_terima_detail.php` — halaman untuk menampilkan detail transaksi, dokumen penyewa, kendaraan, dan tombol konfirmasi serah terima.
+
+### 5. Pemeriksaan View
+
+Pemeriksaan dilakukan untuk memastikan bahwa:
+
+- Halaman daftar serah terima dapat ditampilkan.
+- Informasi transaksi ditampilkan sesuai data dari Controller.
+- Halaman detail dapat menampilkan data penyewa dan seluruh kendaraan dalam transaksi.
+- Dokumen KTP dan SIM A dapat ditampilkan apabila tersedia.
+- Formulir upload menerima format JPEG, PNG, dan WEBP dengan ukuran maksimal 5 MB.
+- Tombol konfirmasi hanya dapat digunakan apabila persyaratan serah terima terpenuhi.
+- View tidak menjalankan query SQL secara langsung.
+- Tampilan halaman tetap sesuai dengan desain aplikasi P10.
+
+
+### 6. Kesimpulan
+
+Pada tahap F dilakukan pembuatan dua halaman View untuk fitur Serah Terima Kendaraan, yaitu halaman daftar transaksi dan halaman detail transaksi. Kedua halaman tersebut membantu admin memeriksa informasi penyewa, pembayaran, kendaraan, serta dokumen yang dibutuhkan sebelum melakukan konfirmasi serah terima.
+
+Dengan selesainya tahap ini, seluruh tahapan dokumentasi pembuatan fitur Serah Terima Kendaraan dari bagian A sampai F telah disusun.
+
+### 7. Pengarsipan dan Git
+
+Setelah kedua halaman View selesai dibuat dan diperiksa, langkah berikutnya adalah:
+
+1. Memperbarui dokumentasi pada `pertemuan-11/README.md`.
+2. Menyalin file dan perubahan terbaru ke folder arsip P11.
+3. Membuka terminal pada folder repositori Git.
+4. Menjalankan perintah berikut:
+
+```bash
+git add .
+git commit -m "Membuat View Serah Terima Kendaraan"
+git push
+```
+
+5. Memastikan perubahan berhasil dikirim ke GitHub.
+
+### 8. Pengujian Akhir Fitur Serah Terima
+
+Setelah seluruh bagian A sampai F selesai, dilakukan pemeriksaan menyeluruh terhadap fitur Serah Terima Kendaraan, meliputi:
+
+1. Memastikan transaksi yang memenuhi persyaratan dapat ditampilkan.
+2. Memastikan transaksi yang belum memenuhi persyaratan tidak dapat diproses.
+3. Memastikan dokumen KTP dan SIM A wajib tersedia sebelum konfirmasi.
+4. Memastikan file dengan format yang tidak diperbolehkan atau ukuran lebih dari 5 MB ditolak.
+5. Memastikan satu transaksi tidak dapat diserahterimakan lebih dari satu kali.
+6. Memastikan waktu pengambilan aktual tersimpan pada kolom `t_sewa.wkt_ambil`.
+7. Memastikan status transaksi berubah menjadi `aktif`.
+8. Memastikan status kendaraan tetap `disewa`.
+9. Memastikan data pembayaran tidak berubah akibat proses serah terima.
+10. Memastikan fitur-fitur yang sudah dibuat pada P10 tetap berjalan dengan baik.
+
