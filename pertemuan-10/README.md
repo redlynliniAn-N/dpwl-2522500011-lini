@@ -1191,4 +1191,105 @@ Seluruh informasi ditampilkan berdasarkan transaksi yang dipilih. View hanya ber
 
 Untuk menjaga keamanan tampilan dokumen, saya menerapkan `htmlspecialchars()` terhadap data teks yang ditampilkan.
 
-Pengamanan ini bertujuan untuk mencegah penyisipan HTML atau Java
+Pengamanan ini bertujuan untuk mencegah penyisipan HTML atau JavaScript melalui data pengguna yang berasal dari basis data.
+
+### Implementasi Fitur Cetak dan Simpan PDF
+
+Saya menambahkan tombol **Cetak / Simpan sebagai PDF** pada halaman dokumen transaksi.
+
+Fitur ini menggunakan fungsi `window.print()` sehingga browser akan membuka pratinjau cetak.
+
+Saya juga menambahkan pengaturan CSS `@media print` untuk mengatur tampilan dokumen ketika dicetak, antara lain:
+
+1. Menggunakan ukuran kertas A4.
+2. Mengatur margin halaman cetak.
+3. Menghilangkan tombol cetak agar tidak ikut tercetak.
+4. Menghilangkan elemen navigasi yang tidak diperlukan.
+5. Mengatur tabel agar informasi lebih mudah dibaca.
+6. Menyesuaikan tampilan dokumen agar informasi tidak terpotong.
+
+Dengan fitur tersebut, admin dapat mencetak dokumen transaksi atau menyimpannya dalam format PDF melalui browser.
+
+### Hasil
+
+View `dokumen_transaksi.php` digunakan untuk menampilkan informasi transaksi penyewaan, identitas penyewa, rincian kendaraan, riwayat pembayaran, dan ringkasan pembayaran dalam satu dokumen.
+
+## G.2. Menguji Tampilan dan Cetak Dokumen Transaksi
+
+### Deskripsi
+
+Setelah membuat View dokumen transaksi, saya melakukan pengujian untuk memastikan dokumen dapat ditampilkan berdasarkan data transaksi yang dipilih serta dapat dicetak atau disimpan sebagai PDF.
+
+### Langkah-Langkah Pengujian
+
+Pengujian dilakukan melalui aplikasi yang dijalankan menggunakan Laragon dengan langkah berikut:
+
+1. Menjalankan Apache dan MySQL melalui Laragon.
+2. Membuka aplikasi penyewaan kendaraan melalui browser.
+3. Login menggunakan akun admin.
+4. Membuka detail transaksi yang telah dilunasi.
+5. Mengklik tautan **Lihat / Cetak Dokumen Transaksi**.
+6. Memastikan halaman dokumen transaksi berhasil ditampilkan.
+7. Memeriksa kode dan status transaksi.
+8. Memeriksa identitas penyewa.
+9. Memeriksa seluruh rincian kendaraan dan subtotalnya.
+10. Memeriksa riwayat pembayaran, termasuk pembayaran DP dan pelunasan.
+11. Memastikan total transaksi, total pembayaran valid, dan sisa kewajiban sesuai dengan data pada basis data.
+12. Mengklik tombol **Cetak / Simpan sebagai PDF**.
+13. Memastikan pratinjau cetak dapat dibuka dan dokumen dapat disimpan sebagai PDF.
+14. Memeriksa tata letak hasil cetak agar informasi tidak terpotong atau sulit dibaca.
+
+### Hasil Pengujian
+
+Hasil pengujian dicatat berdasarkan pemeriksaan langsung pada aplikasi.
+
+- Halaman dokumen transaksi: [Isi hasil pengujian].
+- Informasi transaksi: [Isi hasil pengujian].
+- Identitas penyewa: [Isi hasil pengujian].
+- Rincian kendaraan: [Isi hasil pengujian].
+- Riwayat pembayaran: [Isi hasil pengujian].
+- Ringkasan pembayaran: [Isi hasil pengujian].
+- Fitur cetak dokumen: [Isi hasil pengujian].
+- Penyimpanan dokumen dalam format PDF: [Isi hasil pengujian].
+- Tata letak hasil cetak: [Isi hasil pengujian].
+
+### Hasil
+
+Pengujian dilakukan untuk memastikan dokumen transaksi dapat menampilkan informasi sesuai data yang tersimpan pada basis data serta mendukung proses pencetakan dan penyimpanan dalam format PDF.
+
+## G.3. Memperbarui Dokumentasi dan Git
+
+### Deskripsi
+
+Setelah pembuatan dan pengujian dokumen transaksi selesai, saya memperbarui dokumentasi pada file `README.md` untuk mencatat perubahan yang dilakukan pada tahap G.
+
+Dokumentasi mencakup pembuatan View dokumen transaksi, informasi yang ditampilkan, penerapan pengamanan data, fitur cetak, serta hasil pengujian.
+
+### Implementasi
+
+Langkah-langkah yang dilakukan:
+
+1. Memperbarui dokumentasi tahap G pada file `pertemuan-10/README.md`.
+2. Mencatat pembuatan file `dokumen_transaksi.php`.
+3. Mencatat informasi transaksi, identitas penyewa, rincian kendaraan, dan riwayat pembayaran.
+4. Mencatat penerapan `htmlspecialchars()` untuk pengamanan output.
+5. Mencatat implementasi fitur cetak dan simpan sebagai PDF.
+6. Mencatat hasil pengujian aktual.
+7. Menambahkan tangkapan layar hasil pengujian apabila diperlukan.
+8. Menyalin seluruh isi workspace `dpwl-nim/` ke folder arsip `dpwl-nim-nama/pertemuan-10/` dengan menimpa berkas yang sesuai.
+9. Membuka Terminal pada direktori repositori Git.
+10. Menyimpan perubahan menggunakan perintah Git berikut secara berurutan.
+
+### Perintah Git
+
+```bash
+git add .
+git commit -m "Membuat View dokumen transaksi P10"
+git push
+```
+
+### Hasil
+
+Tahap G menghasilkan halaman dokumen transaksi yang menampilkan ringkasan penyewaan kendaraan dan riwayat pembayaran berdasarkan data yang tersimpan pada basis data.
+
+Dokumen tersebut dapat ditampilkan, dicetak, dan disimpan sebagai PDF melalui fitur cetak pada browser.
