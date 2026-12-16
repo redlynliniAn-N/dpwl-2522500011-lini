@@ -353,3 +353,85 @@ git push
 5. Memastikan perubahan berhasil dikirim ke GitHub.
 
 Dengan demikian, tahap D dapat dilanjutkan ke tahap E, yaitu menambahkan route dan menu Serah Terima pada aplikasi.
+
+
+## E. Menambahkan Route dan Menu Serah Terima
+
+### 1. Tujuan Pengerjaan
+
+Tahap ini bertujuan untuk menghubungkan fitur Serah Terima Kendaraan dengan sistem navigasi aplikasi rental mobil. Dengan menambahkan route dan menu, admin dapat membuka halaman daftar serah terima, melihat detail transaksi, dan menjalankan proses konfirmasi serah terima kendaraan.
+
+### 2. Deskripsi Pengerjaan
+
+Pada tahap ini dilakukan penambahan route pada file konfigurasi aplikasi dan penambahan menu Serah Terima pada sidebar admin.
+
+Route berfungsi untuk menghubungkan alamat URL dengan method yang terdapat pada Controller. Sementara itu, menu sidebar berfungsi sebagai navigasi agar admin lebih mudah menemukan dan membuka fitur Serah Terima.
+
+### 3. Langkah-Langkah Pengerjaan
+
+**A. Menambahkan Route**
+
+1. Membuka file `application/config/routes.php`.
+2. Memeriksa pola route yang sudah digunakan pada aplikasi P10.
+3. Menambahkan route untuk halaman daftar serah terima.
+4. Menambahkan route untuk melihat detail transaksi.
+5. Menambahkan route untuk menjalankan proses serah terima.
+
+Route yang perlu ditambahkan sesuai modul adalah:
+
+- `admin/serah-terima`
+- `admin/serah-terima/detail/...`
+- `admin/serah-terima/proses/...`
+
+Route tersebut diarahkan ke method yang sesuai pada `SerahTerima_controller.php`.
+
+**B. Menambahkan Menu pada Sidebar**
+
+1. Membuka file `application/views/templates/sidebar.php`.
+2. Memeriksa susunan menu admin yang sudah tersedia.
+3. Menambahkan menu dengan nama **Serah Terima**.
+4. Menghubungkan menu tersebut dengan route `admin/serah-terima`.
+5. Menyesuaikan tampilan menu dengan desain sidebar yang sudah digunakan pada aplikasi.
+
+### 4. File yang Diubah
+
+File yang digunakan pada tahap ini adalah:
+
+1. `application/config/routes.php` — untuk menambahkan alamat route fitur Serah Terima.
+2. `application/views/templates/sidebar.php` — untuk menambahkan menu Serah Terima pada navigasi admin.
+
+### 5. Pemeriksaan Route dan Menu
+
+Pemeriksaan dilakukan untuk memastikan bahwa:
+
+- Route daftar serah terima dapat diarahkan ke Controller yang benar.
+- Route detail transaksi dapat membuka halaman detail.
+- Route proses dapat meneruskan permintaan konfirmasi kepada Controller.
+- Menu Serah Terima muncul pada sidebar admin.
+- Menu dapat dibuka dan mengarah ke halaman yang sesuai.
+- Route dan menu lama tetap berfungsi seperti sebelumnya.
+
+**Catatan:** Daftar di atas merupakan hal-hal yang perlu diperiksa setelah perubahan diterapkan. Status keberhasilan pengujian diisi berdasarkan hasil pengujian sebenarnya.
+
+### 6. Kesimpulan
+
+Pada tahap E dilakukan penambahan route dan menu Serah Terima agar fitur yang telah dibuat dapat diakses melalui aplikasi. Route menghubungkan URL dengan Controller, sedangkan menu sidebar memudahkan admin membuka halaman Serah Terima Kendaraan.
+
+### 7. Pengarsipan dan Git
+
+Setelah penambahan route dan menu selesai serta diperiksa, langkah berikutnya adalah:
+
+1. Memperbarui dokumentasi pada `pertemuan-11/README.md`.
+2. Menyalin file dan perubahan terbaru ke folder arsip P11.
+3. Membuka terminal pada folder repositori Git.
+4. Menjalankan perintah berikut:
+
+```bash
+git add .
+git commit -m "Menambahkan Route dan Menu Serah Terima"
+git push
+```
+
+5. Memastikan perubahan berhasil dikirim ke GitHub.
+
+Dengan demikian, tahap E dapat dilanjutkan ke tahap F, yaitu membuat tampilan halaman daftar dan detail Serah Terima Kendaraan.
