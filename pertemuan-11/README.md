@@ -267,14 +267,89 @@ Pada tahap ini dilakukan pembuatan Model Serah Terima yang berfungsi mengelola d
 
 Dengan adanya Model ini, pengelolaan database pada fitur serah terima kendaraan menjadi lebih terstruktur dan dapat digunakan oleh Controller pada tahap berikutnya.
 
-### 7. Dokumentasi Git
 
-Setelah file Model selesai dibuat, diperiksa, dan didokumentasikan, perubahan disimpan ke repositori GitHub menggunakan perintah berikut:
+## D. Membuat Controller Serah Terima
+
+### 1. Tujuan Pengerjaan
+
+Tahap ini bertujuan untuk membuat Controller yang mengatur proses serah terima kendaraan pada aplikasi rental mobil. Controller menjadi penghubung antara Model dan View, sehingga permintaan dari admin dapat diproses sesuai aturan yang telah ditentukan.
+
+### 2. Deskripsi Pengerjaan
+
+Pada tahap ini dibuat file baru bernama `SerahTerima_controller.php` yang diletakkan pada folder:
+
+`application/controllers/SerahTerima_controller.php`
+
+Controller bertugas menerima permintaan dari admin, memanggil fungsi yang tersedia pada Model, kemudian mengirimkan data ke View untuk ditampilkan.
+
+Terdapat tiga method utama yang dibuat, yaitu:
+
+1. **index()**  
+   Digunakan untuk menampilkan daftar transaksi yang siap diproses serah terima. Data transaksi diperoleh melalui Model.
+
+2. **detail()**  
+   Digunakan untuk menampilkan informasi lengkap transaksi, seperti data penyewa, pembayaran DP, dokumen KTP dan SIM A, serta kendaraan yang terdapat dalam transaksi.
+
+3. **proses()**  
+   Digunakan untuk menerima permintaan konfirmasi serah terima dari admin. Controller akan memeriksa permintaan dan meneruskannya kepada Model untuk menjalankan proses serah terima.
+
+### 3. Langkah-Langkah Pengerjaan
+
+Berikut langkah-langkah yang dilakukan pada tahap ini:
+
+1. Membuat file `SerahTerima_controller.php` di dalam folder `application/controllers/`.
+2. Menyesuaikan Controller dengan struktur MVC dan pola penulisan kode yang sudah digunakan pada proyek P10.
+3. Membuat method `index()` untuk menampilkan daftar transaksi.
+4. Membuat method `detail()` untuk menampilkan detail transaksi.
+5. Membuat method `proses()` untuk menangani konfirmasi serah terima kendaraan.
+6. Menambahkan pemeriksaan login agar fitur hanya dapat diakses oleh admin yang sudah masuk ke aplikasi.
+7. Memeriksa metode HTTP GET dan POST sesuai kebutuhan setiap proses.
+8. Melakukan validasi dan sanitasi terhadap input yang diterima.
+9. Menambahkan validasi upload dokumen KTP dan SIM A, termasuk format JPEG, PNG, WEBP, serta ukuran maksimal 5 MB.
+10. Menerapkan Post-Redirect-Get (PRG) agar formulir tidak terkirim ulang ketika halaman diperbarui.
+11. Mencegah transaksi yang sudah selesai diserahterimakan agar tidak diproses kembali.
+
+### 4. File yang Dibuat
+
+File yang dibuat pada tahap ini adalah:
+
+`application/controllers/SerahTerima_controller.php`
+
+File tersebut berisi method `index()`, `detail()`, dan `proses()` untuk mengatur proses serah terima kendaraan.
+
+### 5. Pemeriksaan Controller
+
+Pemeriksaan dilakukan untuk memastikan bahwa:
+
+- Controller dapat memanggil fungsi Model sesuai kebutuhan.
+- Daftar transaksi dapat diminta untuk ditampilkan.
+- Detail transaksi dapat diminta dengan benar.
+- Permintaan konfirmasi serah terima diteruskan ke Model.
+- Akses fitur diperiksa agar hanya admin yang dapat menggunakannya.
+- Input dan dokumen yang dikirimkan melalui formulir divalidasi.
+- Transaksi yang sudah diproses tidak dapat diserahterimakan kembali.
+
+**Catatan:** Poin-poin di atas merupakan daftar pemeriksaan yang perlu dilakukan. Hasil pengujian sebenarnya diisi setelah Controller selesai dibuat dan diuji pada aplikasi.
+
+### 6. Kesimpulan
+
+Pada tahap D dilakukan pembuatan Controller Serah Terima yang berfungsi mengatur hubungan antara Model dan View. Controller memiliki tiga method utama, yaitu `index()`, `detail()`, dan `proses()`. Selain itu, diterapkan pemeriksaan akses admin, validasi input dan dokumen, serta pencegahan agar proses serah terima tidak dilakukan lebih dari satu kali.
+
+### 7. Pengarsipan dan Git
+
+Setelah Controller selesai dibuat dan diperiksa, langkah berikutnya adalah:
+
+1. Memperbarui dokumentasi pada `pertemuan-11/README.md`.
+2. Menyalin file dan perubahan terbaru ke folder arsip P11.
+3. Membuka terminal pada folder repositori Git.
+4. Menjalankan perintah berikut:
 
 ```bash
 git add .
-git commit -m "Membuat Model serah terima kendaraan P11"
+git commit -m "Membuat Controller Serah Terima"
 git push
 ```
 
-Perintah tersebut digunakan untuk menyimpan perubahan, membuat catatan commit, dan mengirimkan hasil pekerjaan ke GitHub.
+5. Memastikan perubahan berhasil dikirim ke GitHub.
+
+Dengan demikian, tahap D dapat dilanjutkan ke tahap E, yaitu menambahkan route dan menu Serah Terima pada aplikasi.
