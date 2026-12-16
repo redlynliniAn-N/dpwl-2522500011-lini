@@ -172,9 +172,108 @@ Tahap analisis memberikan gambaran mengenai kebutuhan dan aturan yang harus dite
 
 Setelah hasil analisis dicatat pada README, perubahan dokumentasi disimpan ke repositori GitHub dengan perintah berikut:
 
+
+## C. PEMBUATAN MODEL SERAH TERIMA
+
+### 1. Tujuan Pengerjaan
+
+Tahap ini bertujuan untuk membuat Model yang bertugas mengelola data pada fitur serah terima kendaraan. Model menjadi bagian yang menghubungkan aplikasi dengan database, sehingga proses pengambilan informasi transaksi, pemeriksaan persyaratan, dan penyimpanan perubahan data dapat dilakukan secara terstruktur.
+
+Pembuatan Model dilakukan agar proses pengelolaan database tidak dicampur dengan Controller maupun View. Dengan demikian, setiap bagian program memiliki tugas masing-masing sesuai konsep MVC.
+
+### 2. Deskripsi Pengerjaan
+
+Pada tahap ini dibuat file Model baru dengan nama SerahTerima_model.php. File tersebut digunakan untuk mengelola seluruh kebutuhan data yang berkaitan dengan proses serah terima kendaraan.
+
+Model akan mengambil informasi dari beberapa tabel database, yaitu t_sewa, t_bayar, t_penyewa, t_pilih, dan t_mobil. Data tersebut diperlukan untuk mengetahui transaksi yang sudah disetujui, memastikan pembayaran DP valid, memeriksa dokumen penyewa, serta menampilkan kendaraan yang terdapat dalam transaksi.
+
+Selain mengambil data, Model juga bertugas menjalankan proses serah terima. Apabila seluruh persyaratan sudah terpenuhi, Model akan menyimpan waktu aktual penyerahan kendaraan dan mengubah status transaksi menjadi aktif.
+
+### 3. Langkah-Langkah Implementasi
+
+**a. Membuat file Model**
+
+Buat file baru dengan nama SerahTerima_model.php pada folder:
+
+application/models/SerahTerima_model.php
+
+File ini menjadi tempat untuk menuliskan fungsi-fungsi yang berhubungan dengan pengelolaan data serah terima kendaraan.
+
+**b. Menghubungkan Model dengan database**
+
+Model menggunakan koneksi MySQLi yang sudah tersedia pada aplikasi melalui variabel $db. Koneksi ini digunakan agar Model dapat menjalankan perintah SQL dan berkomunikasi dengan database rental mobil.
+
+**c. Membuat fungsi getDaftarSerahTerima()**
+
+Fungsi ini digunakan untuk mengambil daftar transaksi yang memenuhi persyaratan awal untuk proses serah terima.
+
+Informasi yang dibutuhkan antara lain kode transaksi, data penyewa, jadwal pengambilan, jumlah kendaraan, serta ketersediaan dokumen KTP dan SIM A.
+
+**d. Membuat fungsi getDetailSerahTerima()**
+
+Fungsi ini digunakan untuk mengambil informasi lengkap dari satu transaksi yang dipilih admin.
+
+Data yang ditampilkan meliputi informasi transaksi, identitas penyewa, pembayaran DP, periode penyewaan, dan informasi kendaraan yang dipesan.
+
+**e. Membuat fungsi getDaftarKendaraan()**
+
+Fungsi ini digunakan untuk mengambil seluruh kendaraan yang terdapat dalam suatu transaksi. Hal ini penting karena satu transaksi dapat berisi lebih dari satu kendaraan, sehingga semua kendaraan harus ditampilkan dan diserahkan secara bersamaan.
+
+**f. Membuat fungsi prosesSerahTerima()**
+
+Fungsi ini bertugas menjalankan proses konfirmasi serah terima kendaraan. Sebelum perubahan disimpan, Model harus memastikan bahwa transaksi sudah disetujui, pembayaran DP valid, dokumen KTP dan SIM A tersedia, kendaraan tercatat, serta transaksi belum pernah diproses serah terima sebelumnya.
+
+Jika seluruh persyaratan terpenuhi, sistem akan mencatat waktu aktual pengambilan kendaraan dan mengubah status transaksi menjadi aktif.
+
+**g. Menerapkan validasi dan transaksi database**
+
+Untuk menjaga keamanan dan konsistensi data, Model menggunakan beberapa ketentuan berikut:
+
+- Menggunakan prepared statement ketika menjalankan perintah SQL.
+- Menggunakan JOIN untuk menghubungkan data dari beberapa tabel.
+- Menggunakan database transaction melalui begin_transaction(), commit(), dan rollback().
+- Memastikan proses tidak tersimpan sebagian apabila terjadi kegagalan.
+- Mencegah transaksi yang sama diproses serah terima lebih dari satu kali.
+
+### 4. File yang Dibuat
+
+| No. | Nama File | Keterangan |
+|---|---|---|
+| 1 | SerahTerima_model.php | File Model untuk mengelola data dan proses serah terima kendaraan. |
+
+Lokasi file:
+
+application/models/SerahTerima_model.php
+
+### 5. Hasil Pengerjaan dan Pemeriksaan
+
+Model yang dibuat harus memiliki fungsi untuk mengambil daftar transaksi, mengambil detail transaksi, menampilkan seluruh kendaraan dalam transaksi, serta memproses konfirmasi serah terima.
+
+Pemeriksaan Model dilakukan dengan memastikan bahwa:
+
+1. Model dapat terhubung dengan database menggunakan koneksi MySQLi yang tersedia.
+2. Data transaksi dapat diambil dari tabel yang saling berhubungan.
+3. Detail penyewa, pembayaran, dan kendaraan dapat diperoleh sesuai transaksi.
+4. Transaksi yang belum memenuhi persyaratan tidak dapat diproses.
+5. Proses serah terima mencatat waktu aktual dan mengubah status transaksi menjadi aktif.
+6. Apabila proses gagal, perubahan database dibatalkan sehingga data tetap konsisten.
+7. Transaksi yang sudah pernah diproses tidak dapat diserahterimakan kembali.
+
+**Catatan:** Hasil pemeriksaan aktual diisi setelah Model selesai dibuat dan diuji menggunakan database proyek.
+
+### 6. Kesimpulan Tahap C
+
+Pada tahap ini dilakukan pembuatan Model Serah Terima yang berfungsi mengelola data dan menjalankan proses serah terima kendaraan melalui database. Model dirancang agar dapat mengambil informasi transaksi, penyewa, pembayaran, dan kendaraan, sekaligus memastikan seluruh persyaratan terpenuhi sebelum perubahan data disimpan.
+
+Dengan adanya Model ini, pengelolaan database pada fitur serah terima kendaraan menjadi lebih terstruktur dan dapat digunakan oleh Controller pada tahap berikutnya.
+
+### 7. Dokumentasi Git
+
+Setelah file Model selesai dibuat, diperiksa, dan didokumentasikan, perubahan disimpan ke repositori GitHub menggunakan perintah berikut:
+
 ```bash
 git add .
-git commit -m "Menyelesaikan analisis serah terima kendaraan P11"
+git commit -m "Membuat Model serah terima kendaraan P11"
 git push
 ```
 
