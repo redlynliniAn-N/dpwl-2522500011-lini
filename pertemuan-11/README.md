@@ -61,12 +61,121 @@ Berdasarkan tahap persiapan yang dilakukan, pengembangan P11 menggunakan aplikas
 
 Dengan adanya tahap persiapan ini, proses pengembangan selanjutnya dapat dilakukan secara lebih terarah sesuai dengan struktur aplikasi yang telah tersedia.
 
-### 8. Dokumentasi Git
 
-Setelah seluruh pekerjaan pada tahap A selesai dan hasilnya telah diperiksa, perubahan dokumentasi dan file proyek disimpan ke repositori GitHub menggunakan perintah berikut:
+## B. ANALISIS PROSES SERAH TERIMA KENDARAAN
+
+### 1. Tujuan Pengerjaan
+
+Tahap ini bertujuan untuk memahami proses serah terima kendaraan yang akan diterapkan pada aplikasi rental mobil. Sebelum fitur dibuat, perlu diketahui terlebih dahulu alur penyerahan kendaraan, persyaratan transaksi, dokumen yang harus tersedia, hubungan antar tabel database, serta perubahan status yang terjadi setelah kendaraan diserahkan kepada penyewa.
+
+Dengan adanya analisis ini, proses pembuatan fitur dapat dilakukan sesuai kebutuhan dan tidak mengganggu proses penyewaan yang sudah tersedia pada tahap sebelumnya.
+
+### 2. Deskripsi Proses Serah Terima Kendaraan
+
+Serah terima kendaraan merupakan proses penyerahan mobil dari pihak rental kepada penyewa setelah transaksi memenuhi persyaratan yang telah ditentukan.
+
+Proses ini dilakukan oleh admin melalui aplikasi. Admin terlebih dahulu memeriksa transaksi penyewaan, memastikan pembayaran uang muka (DP) sudah valid, serta memeriksa kelengkapan dokumen identitas penyewa berupa KTP dan SIM A.
+
+Setelah seluruh persyaratan terpenuhi, admin dapat melakukan konfirmasi bahwa kendaraan benar-benar sudah diserahkan kepada penyewa. Sistem kemudian mencatat waktu aktual pengambilan kendaraan dan mengubah status transaksi menjadi aktif.
+
+Pada tahap P11 ini, proses hanya berfokus pada penyerahan kendaraan. Proses pengembalian kendaraan belum termasuk dalam pengerjaan karena akan dibahas pada pertemuan berikutnya.
+
+### 3. Analisis Persyaratan Serah Terima
+
+Sebelum admin melakukan konfirmasi serah terima, terdapat beberapa persyaratan yang harus dipenuhi, yaitu:
+
+| No. | Persyaratan | Keterangan |
+|---|---|---|
+| 1 | Status transaksi disetujui | Transaksi penyewaan sudah mendapatkan persetujuan. |
+| 2 | Pembayaran DP valid | Pembayaran uang muka sudah diperiksa dan dinyatakan valid oleh admin. |
+| 3 | Data penyewa tersedia | Identitas penyewa sudah tercatat di dalam sistem. |
+| 4 | KTP tersedia | Dokumen KTP penyewa sudah tersedia. |
+| 5 | SIM A tersedia | Dokumen SIM A penyewa sudah tersedia. |
+| 6 | Kendaraan tersedia dalam transaksi | Terdapat minimal satu kendaraan yang tercatat dalam transaksi penyewaan. |
+
+Selain persyaratan tersebut, transaksi tidak boleh pernah diproses serah terima sebelumnya. Apabila dokumen KTP atau SIM A belum tersedia, admin harus mengunggah dokumen tersebut terlebih dahulu.
+
+Ketentuan dokumen yang diunggah:
+- Format file yang diperbolehkan adalah JPEG, PNG, atau WEBP.
+- Ukuran maksimal setiap file adalah 5 MB.
+
+### 4. Analisis Hubungan Tabel Database
+
+Proses serah terima kendaraan membutuhkan beberapa tabel yang saling berhubungan untuk mengambil informasi transaksi, penyewa, pembayaran, dan kendaraan.
+
+Tabel yang digunakan adalah sebagai berikut:
+
+| No. | Nama Tabel | Fungsi |
+|---|---|---|
+| 1 | t_sewa | Menyimpan data transaksi penyewaan, termasuk status dan waktu pengambilan kendaraan. |
+| 2 | t_bayar | Menyimpan informasi pembayaran uang muka (DP). |
+| 3 | t_penyewa | Menyimpan data identitas penyewa serta dokumen KTP dan SIM A. |
+| 4 | t_pilih | Menyimpan daftar kendaraan yang dipilih dalam suatu transaksi. |
+| 5 | t_mobil | Menyimpan informasi data kendaraan yang disewakan. |
+
+Kelima tabel tersebut saling mendukung dalam proses serah terima. Data transaksi digunakan untuk mengetahui pesanan yang akan diproses, data pembayaran untuk memastikan DP sudah valid, data penyewa untuk memeriksa identitas, sedangkan data pemilihan dan kendaraan digunakan untuk mengetahui mobil yang harus diserahkan.
+
+Pengambilan data dari beberapa tabel dapat dilakukan dengan menggunakan JOIN agar informasi yang dibutuhkan dapat ditampilkan secara bersamaan.
+
+### 5. Analisis Perubahan Status Transaksi
+
+Setelah proses serah terima berhasil dilakukan, terdapat beberapa perubahan data yang harus diperhatikan, yaitu:
+
+| No. | Data | Kondisi Setelah Serah Terima |
+|---|---|---|
+| 1 | t_sewa.wkt_ambil | Diisi dengan waktu aktual saat kendaraan diserahkan kepada penyewa. |
+| 2 | t_sewa.status_sewa | Diubah menjadi aktif. |
+| 3 | Status mobil | Tetap disewa. |
+| 4 | Data pembayaran | Tidak ditambah atau diubah pada proses serah terima. |
+
+Status kendaraan tetap disewa karena perubahan status tersebut sudah dilakukan pada proses verifikasi pembayaran DP di tahap sebelumnya. Oleh karena itu, pada P11 sistem hanya perlu memperbarui status transaksi dan mencatat waktu aktual penyerahan kendaraan.
+
+### 6. Analisis Penerapan Konsep MVC
+
+Dalam pembuatan fitur serah terima kendaraan, digunakan konsep MVC (Model, View, Controller). Setiap bagian memiliki tugas yang berbeda agar kode program lebih terstruktur dan mudah dikelola.
+
+**a. Model**
+
+Model bertugas mengelola data yang berhubungan dengan database. Pada fitur ini, Model digunakan untuk mengambil daftar transaksi yang siap diserahterimakan, mengambil detail transaksi, memeriksa persyaratan, serta menyimpan perubahan data setelah proses serah terima berhasil.
+
+File yang digunakan:
+application/models/SerahTerima_model.php
+
+**b. Controller**
+
+Controller bertugas mengatur jalannya proses antara Model dan View. Controller menerima permintaan dari admin, menampilkan daftar dan detail transaksi, memeriksa kelengkapan persyaratan, serta menjalankan proses konfirmasi serah terima.
+
+File yang digunakan:
+application/controllers/SerahTerima_controller.php
+
+**c. View**
+
+View merupakan bagian yang menampilkan informasi kepada admin melalui halaman aplikasi. Pada fitur ini, View digunakan untuk menampilkan daftar transaksi, detail penyewa, informasi pembayaran, daftar kendaraan, dokumen KTP dan SIM A, serta tombol konfirmasi serah terima.
+
+File yang digunakan:
+- application/views/admin/serah_terima.php
+- application/views/admin/serah_terima_detail.php
+
+### 7. Hasil Analisis
+
+Berdasarkan analisis yang telah dilakukan, fitur serah terima kendaraan membutuhkan pemeriksaan terhadap status transaksi, validitas pembayaran DP, kelengkapan identitas penyewa, serta daftar kendaraan yang terdapat dalam transaksi.
+
+Proses serah terima hanya dapat dilakukan apabila seluruh persyaratan sudah terpenuhi dan transaksi belum pernah diproses sebelumnya. Setelah admin melakukan konfirmasi, sistem harus mencatat waktu aktual penyerahan dan mengubah status transaksi menjadi aktif, tanpa mengubah status kendaraan yang sudah disewa maupun data pembayaran.
+
+Analisis ini menjadi dasar dalam pembuatan Model, Controller, dan View pada tahap selanjutnya.
+
+### 8. Kesimpulan Tahap B
+
+Tahap analisis memberikan gambaran mengenai kebutuhan dan aturan yang harus diterapkan pada fitur serah terima kendaraan. Dengan memahami alur proses, persyaratan, hubungan tabel database, perubahan status, serta pembagian tugas MVC, proses pengembangan fitur pada tahap berikutnya dapat dilakukan dengan lebih terarah.
+
+### 9. Dokumentasi Git
+
+Setelah hasil analisis dicatat pada README, perubahan dokumentasi disimpan ke repositori GitHub dengan perintah berikut:
 
 ```bash
 git add .
-git commit -m "Persiapan proyek P11"
+git commit -m "Menyelesaikan analisis serah terima kendaraan P11"
 git push
 ```
+
+Perintah tersebut digunakan untuk menyimpan perubahan, membuat catatan commit, dan mengirimkan hasil pekerjaan ke GitHub.
