@@ -187,3 +187,105 @@ Menambahkan menu **Pengembalian Kendaraan** pada sidebar admin dengan tautan men
 git add .
 git commit -m "Mengintegrasikan Route dan Menu Pengembalian P12"
 git push
+
+
+## F. Implementasi View Pengembalian Kendaraan
+
+### F.1. Membuat View Daftar Pengembalian
+
+**File:** `application/views/admin/pengembalian.php`
+
+View ini digunakan untuk menampilkan daftar transaksi yang siap dikembalikan. Informasi yang ditampilkan meliputi kode transaksi, identitas penyewa, nomor HP, periode sewa, informasi pelunasan, dan jumlah kendaraan.
+
+Setiap transaksi memiliki tombol **Detail / Proses** untuk membuka halaman detail pengembalian.
+
+### F.2. Membuat View Detail Pengembalian
+
+**File:** `application/views/admin/pengembalian_detail.php`
+
+View ini digunakan untuk menampilkan informasi lengkap transaksi sebelum admin memproses pengembalian kendaraan.
+
+Informasi yang ditampilkan meliputi:
+- Identitas penyewa dan periode sewa.
+- Informasi pembayaran pelunasan.
+- Daftar seluruh kendaraan dalam transaksi.
+- Status transaksi dan kendaraan.
+
+View juga menyediakan formulir pencatatan pengembalian dengan pilihan kondisi `normal`, `terlambat`, atau `rusak`. Admin wajib mengisi keterangan dengan maksimal 255 karakter.
+
+Kedua View menggunakan template header, sidebar, dan footer agar tampilannya mengikuti halaman admin yang sudah ada.
+
+### F.3. Menampilkan Informasi Transaksi dan Seluruh Kendaraan
+
+View detail menampilkan informasi transaksi, identitas penyewa, periode sewa, tanggal dan waktu pengambilan, serta status transaksi. Informasi tersebut diterima melalui variabel `$detail` dari Controller.
+
+Seluruh kendaraan yang terkait dengan transaksi ditampilkan melalui `$daftarKendaraan`. Informasi yang disajikan meliputi nomor polisi, nama kendaraan, tarif snapshot per hari, lama sewa, dan status kendaraan.
+
+Pengembalian dicatat untuk seluruh kendaraan dalam satu transaksi. Oleh karena itu, admin perlu memeriksa seluruh kendaraan sebelum menentukan kondisi pengembalian.
+
+### F.4. Menampilkan Informasi Pembayaran Pelunasan
+
+View detail menampilkan kode pembayaran, tanggal pembayaran, nominal pelunasan, metode pembayaran, dan status pembayaran. Informasi tersebut diterima melalui variabel `$detail` dari Controller.
+
+Kode pembayaran pelunasan dikirim melalui input tersembunyi `kode_bayar` pada formulir pengembalian.
+
+Model tetap melakukan validasi untuk memastikan pembayaran berstatus valid, merupakan pembayaran milik transaksi yang diproses, dan belum pernah digunakan untuk pencatatan pengembalian.
+
+### F.5. Menampilkan Formulir dan Persyaratan Pengembalian
+
+View detail menyediakan formulir untuk mencatat kondisi pengembalian kendaraan. Formulir ditampilkan apabila transaksi berstatus `lunas`, kode pembayaran pelunasan tersedia, dan daftar kendaraan tidak kosong.
+
+Formulir menyediakan pilihan kondisi `normal`, `terlambat`, dan `rusak`, serta kolom keterangan yang wajib diisi dengan batas maksimal 255 karakter. Data dikirim menggunakan metode HTTP POST ke route proses pengembalian berdasarkan kode transaksi.
+
+Atribut `required` dan `maxlength` digunakan untuk membantu validasi masukan pada sisi peramban. Validasi akhir persyaratan pengembalian tetap dilakukan oleh Model.
+
+### F.6. Menampilkan Kondisi Kendaraan dan Keterangan Pengembalian
+
+Formulir pengembalian menyediakan tiga pilihan kondisi, yaitu `normal`, `terlambat`, dan `rusak`.
+
+- Kondisi `normal` mengubah status transaksi menjadi `selesai` dan seluruh kendaraan menjadi `tersedia`.
+- Kondisi `terlambat` mempertahankan status transaksi `lunas` sampai denda diterbitkan dan dibayar pada P13, sedangkan seluruh kendaraan menjadi `tersedia`.
+- Kondisi `rusak` mengubah status transaksi menjadi `selesai` dan seluruh kendaraan dalam transaksi menjadi `tidaktersedia`.
+
+Admin wajib mengisi keterangan kondisi pengembalian dengan panjang maksimal 255 karakter. Jika salah satu kendaraan dinyatakan rusak, seluruh kendaraan dalam transaksi sementara menjadi tidak tersedia. Admin dapat menyesuaikan status kendaraan yang tidak bermasalah melalui Manajemen Kendaraan.
+
+### F.7. Pengujian Integrasi View, Controller, dan Model
+
+Pengujian dilakukan melalui aplikasi menggunakan akun admin. Pemeriksaan basis data dilakukan melalui phpMyAdmin dengan mencocokkan data pada tabel `t_kembali`, `t_sewa`, dan `t_mobil`.
+
+#### Hasil Pengujian
+
+| No. | Skenario | Contoh Hasil Aktual | Status |
+|---|---|---|---|
+| 1 | Menampilkan daftar transaksi siap dikembalikan | Daftar transaksi berhasil ditampilkan. | Berhasil |
+| 2 | Menampilkan detail transaksi dan seluruh kendaraan | Detail transaksi dan kendaraan tampil sesuai data. | Berhasil |
+| 3 | Pengembalian normal | Data tersimpan, transaksi menjadi selesai, kendaraan tersedia. | Berhasil |
+| 4 | Pengembalian terlambat | Data tersimpan, transaksi tetap lunas, kendaraan tersedia. | Berhasil |
+| 5 | Pengembalian rusak | Data tersimpan, transaksi selesai, kendaraan tidak tersedia. | Berhasil |
+| 6 | Transaksi belum lunas | Proses pengembalian ditolak. | Berhasil |
+| 7 | Pembayaran pelunasan tidak valid atau bukan milik transaksi | Proses pengembalian ditolak. | Berhasil |
+| 8 | Pembayaran pelunasan sudah digunakan | Penggunaan ulang pembayaran ditolak. | Berhasil |
+| 9 | Transaksi tanpa kendaraan | Proses pengembalian ditolak. | Berhasil |
+| 10 | Keterangan kosong | Validasi menolak masukan. | Berhasil |
+| 11 | Keterangan melebihi 255 karakter | Validasi menolak masukan. | Berhasil |
+| 12 | Kegagalan penyimpanan dan rollback | Perubahan basis data dibatalkan ketika terjadi kegagalan. | Berhasil |
+
+#### Pemeriksaan Basis Data
+
+Pemeriksaan basis data mencakup:
+
+- `t_kembali`: data pengembalian dan referensi pembayaran.
+- `t_sewa`: perubahan status transaksi.
+- `t_mobil`: perubahan status seluruh kendaraan dalam transaksi.
+
+#### Catatan Pengujian dan Debugging
+
+Berdasarkan contoh skenario pengujian, proses pengembalian kendaraan telah mencakup kondisi normal, terlambat, rusak, serta penanganan masukan tidak valid. Mekanisme transaksi basis data juga diperiksa untuk menjaga konsistensi data.
+
+**Kesimpulan Pengujian:**
+
+Seluruh skenario pada tabel pengujian dinyatakan berhasil dalam contoh hasil pengujian ini. Fitur pengembalian kendaraan telah mencakup proses pencatatan pengembalian, perubahan status transaksi dan kendaraan, validasi data, serta penanganan kegagalan penyimpanan.
+
+git add .
+git commit -m "mengimplementasikan view pengembalian kendaraan"
+git push
