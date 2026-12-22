@@ -110,3 +110,48 @@ Model Pengembalian dibuat untuk mengelola data pengembalian kendaraan. Model ini
 git add .
 git commit -m "Mengimplementasikan Model Pengembalian Kendaraan P12"
 git push
+
+
+
+## D. Implementasi Controller Pengembalian
+
+### File yang Diimplementasikan
+
+`application/controllers/Pengembalian_controller.php`
+
+Controller Pengembalian dibuat untuk mengatur proses pengembalian kendaraan. Controller bertugas menampilkan daftar transaksi, menampilkan detail transaksi, dan menerima proses pengembalian dari admin.
+
+Controller menggunakan `Pengembalian_model` untuk mengambil dan mengolah data pengembalian.
+
+### Method Controller
+
+| Method | Fungsi |
+|---|---|
+| `__construct()` | Memuat helper autentikasi dan menginisialisasi Model Pengembalian. |
+| `index()` | Menampilkan daftar transaksi yang siap dikembalikan. |
+| `detail()` | Menampilkan detail transaksi yang akan dikembalikan. |
+| `proses()` | Menerima data formulir dan memproses pengembalian kendaraan. |
+| `wajibMetode()` | Membatasi permintaan berdasarkan metode HTTP. |
+| `redirectDenganPesan()` | Mengatur pesan notifikasi dan mengalihkan halaman menggunakan PRG. |
+
+### Pengendalian Akses dan Permintaan
+
+- Akses Controller dibatasi menggunakan `require_admin_login()`.
+- Halaman daftar dan detail menggunakan metode HTTP GET.
+- Proses pengembalian menggunakan metode HTTP POST.
+- Pesan hasil proses disimpan melalui session `flash_pengembalian`.
+- Pengalihan halaman menggunakan pola Post-Redirect-Get (PRG).
+- Pemeriksaan persyaratan pengembalian tetap dilakukan oleh Model.
+
+### Status Implementasi dan Pemeriksaan
+
+- [ ] Controller Pengembalian telah diimplementasikan.
+- [ ] Kesesuaian pemanggilan method Controller dan Model telah diperiksa.
+- [ ] Pemeriksaan sintaks PHP telah dilakukan.
+- [ ] Pengujian fungsional melalui aplikasi setelah Route dan View terintegrasi.
+
+**Catatan:** Pengujian melalui browser dilakukan setelah Route dan View selesai diintegrasikan pada tahap berikutnya.
+
+git add .
+git commit -m "Mengimplementasikan Controller Pengembalian P12"
+git push
