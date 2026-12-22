@@ -69,3 +69,44 @@ Analisis ini digunakan sebagai dasar untuk mengembangkan fitur pengembalian kend
 git add .
 git commit -m "Mendokumentasikan konsep dan persyaratan pengembalian kendaraan P12"
 git push
+
+
+## C. Implementasi Model Pengembalian
+
+### File yang Diimplementasikan
+
+`application/models/Pengembalian_model.php`
+
+Model Pengembalian dibuat untuk mengelola data pengembalian kendaraan. Model ini bertugas mengambil daftar transaksi yang bisa diproses, mengambil detail transaksi, memeriksa persyaratan, membuat kode pengembalian, serta menyimpan data pengembalian dan memperbarui status transaksi maupun kendaraan.
+
+### Method Model
+
+| Method | Fungsi |
+|---|---|
+| `__construct()` | Menghubungkan Model dengan basis data MySQLi. |
+| `getDaftarPengembalian()` | Mengambil daftar transaksi yang memenuhi syarat pengembalian. |
+| `getDetailPengembalian()` | Mengambil detail transaksi, penyewa, pembayaran, dan kendaraan. |
+| `getDaftarKendaraan()` | Mengambil seluruh kendaraan berdasarkan transaksi. |
+| `buatKodePengembalian()` | Membuat kode pengembalian dengan format `RET/YYYYMMDD/NN`. |
+| `prosesPengembalian()` | Memeriksa persyaratan, menyimpan data pengembalian, dan memperbarui status transaksi serta kendaraan. |
+
+### Implementasi Basis Data
+
+- Menggunakan MySQLi dan prepared statement untuk menjalankan kueri.
+- Menghubungkan tabel transaksi, penyewa, pembayaran, dan kendaraan.
+- Menggunakan transaksi basis data melalui `begin_transaction()`, `commit()`, dan `rollback()` agar perubahan data tetap konsisten.
+- Waktu pengembalian diambil dari waktu peladen basis data.
+
+### Status Implementasi dan Pemeriksaan
+
+- [ ] Model Pengembalian telah diimplementasikan.
+- [ ] Pemeriksaan sintaks PHP telah dilakukan.
+- [ ] Pengujian seluruh skenario pengembalian.
+- [ ] Pemeriksaan data pada tabel `t_kembali`, `t_sewa`, dan `t_mobil`.
+
+**Catatan:** Pengujian fungsional dan pemeriksaan konsistensi data secara menyeluruh dilakukan pada tahap F.7 setelah seluruh komponen aplikasi terintegrasi.
+
+
+git add .
+git commit -m "Mengimplementasikan Model Pengembalian Kendaraan P12"
+git push
